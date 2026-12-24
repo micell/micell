@@ -44,4 +44,24 @@ describe('date/format', () => {
     const date = new Date('1970-01-01T00:00:00.000Z')
     expect(format(date, 'YYYY-MM-DDTHH:mm:ss.SSSZ', true)).to.equal('1970-01-01T00:00:00.000Z')
   })
+
+  it('should start the month from 1', () => {
+    expect(format(new Date(1970, 0, 1, 13, 1, 1), 'YYYY-M-D h:m:s')).to.equal('1970-1-1 1:1:1')
+    expect(format(new Date(2026, 11, 24), 'M/D/YY')).to.equal('12/24/26')
+  })
+
+  it('should use 12 for noon and midnight in the 12-hour clock', () => {
+    expect(format(new Date(2026, 0, 1, 0, 5), 'h:mm A')).to.equal('12:05 AM')
+    expect(format(new Date(2026, 0, 1, 12, 5), 'hh:mm A')).to.equal('12:05 PM')
+  })
+
+  it('should not replace the letters of am and pm', () => {
+    expect(format(new Date(2026, 0, 1, 9, 5), 'h:mm a')).to.equal('9:05 am')
+    expect(format(new Date(2026, 0, 1, 21, 5), 'h:mm a')).to.equal('9:05 pm')
+  })
+
+  it('should cut or fill the fractional seconds', () => {
+    const date = new Date(2026, 0, 1, 0, 0, 7, 89)
+    expect(format(date, 's.S s.SS s.SSS s.SSSS')).to.equal('7.0 7.08 7.089 7.0890')
+  })
 })
