@@ -15,6 +15,13 @@ describe('numberFormat', () => {
     expect(numberFormat(155168.8, 2)).to.equal('155,168.80')
   })
 
+  it('preserves the original fraction when digits is omitted or -1', () => {
+    expect(numberFormat(0.2)).to.equal('0.2')
+    expect(numberFormat(3.1415)).to.equal('3.1415')
+    expect(numberFormat(-1234.05, -1, ',', ' ')).to.equal('-1 234,05')
+    expect(numberFormat(1e-7)).to.equal('0.0000001')
+  })
+
   it('2nd argument: digits > -1', () => {
     expect(numberFormat(3.14, 0)).to.equal('3')
     expect(numberFormat(3.1415, 3)).to.equal('3.142')

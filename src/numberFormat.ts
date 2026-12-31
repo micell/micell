@@ -13,14 +13,16 @@ export default function numberFormat(number: number, digits = -1, dot = '.', sep
   }
   const abs = Math.abs(number)
   const intPart = Math.floor(abs)
-  const decPart = Math.round(abs * tenExp - intPart * tenExp) / tenExp
-
   const intPartStr = intPart.toString()
 
-  if (decPart === 0) {
-    decPartStr = ''
+  if (digits === -1) {
+    const [mantissa, exponent] = abs.toString().split('e-')
+    decPartStr = exponent
+      ? '0'.repeat(Number(exponent) - 1) + mantissa.replace('.', '')
+      : mantissa.split('.')[1] || ''
   } else {
-    decPartStr = decPart.toString().slice(2)
+    const decPart = Math.round(abs * tenExp - intPart * tenExp) / tenExp
+    decPartStr = decPart === 0 ? '' : decPart.toString().slice(2)
   }
 
   if (digits > -1) {
